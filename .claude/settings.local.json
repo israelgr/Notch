@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm test)",
+      "Bash(tree:*)",
+      "Bash(find:*)",
+      "Bash(brew tap:*)",
+      "Bash(brew install:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl:*)",
+      "Bash(pgrep:*)",
+      "Bash(brew services:*)",
+      "Bash(brew services start:*)",
+      "Bash(mongod:*)",
+      "Bash(docker:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs cat:*)",
+      "Bash(grep:*)",
+      "Bash(git -C /Users/israelgranot/Desktop/notch-ai-code-interview status)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(node_modules/.bin/sass:*)",
+      "Bash(npm run start)",
+      "Skill(remove-comments)"
+    ]
+  }
+}
