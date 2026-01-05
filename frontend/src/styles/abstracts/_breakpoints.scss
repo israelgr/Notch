@@ -1,0 +1,154 @@
+// =============================================================================
+// Breakpoints
+// =============================================================================
+
+@use 'sass:map';
+
+// Breakpoint values
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// Breakpoint map for iteration
+$breakpoints: (
+  'sm': $breakpoint-sm,
+  'md': $breakpoint-md,
+  'lg': $breakpoint-lg,
+  'xl': $breakpoint-xl,
+  '2xl': $breakpoint-2xl
+);
+
+// -----------------------------------------------------------------------------
+// Mixins
+// -----------------------------------------------------------------------------
+
+/// Respond to breakpoint (min-width - mobile first)
+/// @param {String} $breakpoint - Breakpoint name (sm, md, lg, xl, 2xl)
+/// @example
+///   @include respond-to('md') {
+///     display: flex;
+///   }
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` not found in $breakpoints map.";
+  }
+}
+
+/// Respond below breakpoint (max-width)
+/// @param {String} $breakpoint - Breakpoint name
+@mixin respond-below($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: map.get($breakpoints, $breakpoint) - 1px) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` not found in $breakpoints map.";
+  }
+}
+
+/// Respond between two breakpoints
+/// @param {String} $lower - Lower breakpoint name
+/// @param {String} $upper - Upper breakpoint name
+@mixin respond-between($lower, $upper) {
+  @if map.has-key($breakpoints, $lower) and map.has-key($breakpoints, $upper) {
+    @media (min-width: map.get($breakpoints, $lower)) and (max-width: map.get($breakpoints, $upper) - 1px) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoints `#{$lower}` or `#{$upper}` not found in $breakpoints map.";
+  }
+}
+
+/// Hide on specific breakpoint and above
+/// @param {String} $breakpoint - Breakpoint name
+@mixin hide-on($breakpoint) {
+  @include respond-to($breakpoint) {
+    display: none !important;
+  }
+}
+
+/// Show only on specific breakpoint and above
+/// @param {String} $breakpoint - Breakpoint name
+@mixin show-on($breakpoint) {
+  display: none !important;
+
+  @include respond-to($breakpoint) {
+    display: block !important;
+  }
+}
+
+/// Mobile only (below md)
+@mixin mobile-only {
+  @include respond-below('md') {
+    @content;
+  }
+}
+
+/// Desktop only (md and above)
+@mixin desktop-only {
+  @include respond-to('md') {
+    @content;
+  }
+}
+
+/// Landscape orientation
+@mixin landscape {
+  @media (orientation: landscape) {
+    @content;
+  }
+}
+
+/// Portrait orientation
+@mixin portrait {
+  @media (orientation: portrait) {
+    @content;
+  }
+}
+
+/// High DPI screens (retina)
+@mixin retina {
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    @content;
+  }
+}
+
+/// Reduced motion preference
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// Prefers dark color scheme
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+/// Prefers light color scheme
+@mixin light-mode {
+  @media (prefers-color-scheme: light) {
+    @content;
+  }
+}
+
+/// Hover capable devices only
+@mixin hover-capable {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+/// Touch devices only
+@mixin touch-only {
+  @media (hover: none) and (pointer: coarse) {
+    @content;
+  }
+}

@@ -1,0 +1,25 @@
+@use '../../../styles/abstracts' as *;
+
+.banner {
+  @include flex-center;
+  gap: $spacing-2;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-3;
+  background: $warning-500;
+  color: $text-inverse;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  z-index: $z-index-toast;
+  box-shadow: $shadow-md;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.text {
+  text-align: center;
+}

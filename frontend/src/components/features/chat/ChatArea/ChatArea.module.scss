@@ -1,0 +1,40 @@
+@use '../../../../styles/abstracts' as *;
+
+.chatArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  background: $bg-gradient;
+  overflow: hidden;
+}
+
+.header {
+  @include flex-between;
+  padding: $spacing-4 $spacing-6;
+  background: $bg-primary;
+  border-bottom: 1px solid $border-light;
+  flex-shrink: 0;
+}
+
+.title {
+  @include text-ellipsis;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin: 0;
+}
+
+.messagesContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-4 0;
+
+  @include custom-scrollbar($gray-300, transparent);
+}
+
+.centerContainer {
+  @include flex-center;
+  height: 100%;
+  padding: $spacing-8;
+}

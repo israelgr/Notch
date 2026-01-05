@@ -1,0 +1,157 @@
+@use '../../../styles/abstracts' as *;
+
+.button {
+  @include flex-center;
+  @include focus-ring;
+  gap: $spacing-2;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-lg;
+  border: none;
+  cursor: pointer;
+  transition: $transition-all;
+  position: relative;
+  overflow: hidden;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  // Sizes
+  &.sm {
+    height: 32px;
+    padding: 0 $spacing-3;
+    font-size: $font-size-sm;
+    border-radius: $radius-md;
+  }
+
+  &.md {
+    height: 40px;
+    padding: 0 $spacing-4;
+    font-size: $font-size-base;
+  }
+
+  &.lg {
+    height: 48px;
+    padding: 0 $spacing-6;
+    font-size: $font-size-lg;
+    border-radius: $radius-xl;
+  }
+
+  // Variants
+  &.primary {
+    background: $primary-gradient;
+    color: $text-inverse;
+    box-shadow: $shadow-primary-sm;
+
+    &:hover:not(:disabled) {
+      box-shadow: $shadow-primary-md;
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: $shadow-primary-sm;
+    }
+  }
+
+  &.secondary {
+    background: $bg-primary;
+    color: $text-primary;
+    border: 1px solid $border-default;
+    box-shadow: $shadow-xs;
+
+    &:hover:not(:disabled) {
+      background: $gray-50;
+      border-color: $border-dark;
+    }
+
+    &:active:not(:disabled) {
+      background: $gray-100;
+    }
+  }
+
+  &.ghost {
+    background: transparent;
+    color: $text-secondary;
+
+    &:hover:not(:disabled) {
+      background: $gray-100;
+      color: $text-primary;
+    }
+
+    &:active:not(:disabled) {
+      background: $gray-200;
+    }
+  }
+
+  &.danger {
+    background: $error-500;
+    color: $text-inverse;
+    box-shadow: 0 2px 8px rgba($error-500, 0.3);
+
+    &:hover:not(:disabled) {
+      background: $error-600;
+      box-shadow: 0 4px 12px rgba($error-500, 0.4);
+    }
+
+    &:active:not(:disabled) {
+      background: $error-700;
+    }
+  }
+
+  // Full width
+  &.fullWidth {
+    width: 100%;
+  }
+
+  // Loading state
+  &.loading {
+    pointer-events: none;
+
+    .content {
+      opacity: 0.7;
+    }
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinnerIcon {
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

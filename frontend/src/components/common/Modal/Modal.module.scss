@@ -1,0 +1,73 @@
+@use '../../../styles/abstracts' as *;
+
+.overlay {
+  @include fixed-fill;
+  @include flex-center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: $z-index-modal-backdrop;
+  padding: $spacing-4;
+}
+
+.modal {
+  background: $bg-primary;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-2xl;
+  max-height: calc(100vh - #{$spacing-8});
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: $z-index-modal;
+
+  // Sizes
+  &.sm {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  &.md {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  &.lg {
+    width: 100%;
+    max-width: 700px;
+  }
+}
+
+.header {
+  @include flex-between;
+  padding: $spacing-5 $spacing-6;
+  border-bottom: 1px solid $border-light;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin: 0;
+}
+
+.closeButton {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-lg;
+  color: $text-muted;
+  transition: $transition-all;
+
+  &:hover {
+    background: $gray-100;
+    color: $text-primary;
+  }
+}
+
+.content {
+  padding: $spacing-6;
+  overflow-y: auto;
+  flex: 1;
+}

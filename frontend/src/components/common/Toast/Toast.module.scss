@@ -1,0 +1,28 @@
+@use '../../../styles/abstracts' as *;
+
+.toastContainer {
+  z-index: $z-index-toast !important;
+}
+
+.toast {
+  padding: $spacing-3 $spacing-4 !important;
+  background: $bg-primary !important;
+  border-radius: $radius-xl !important;
+  box-shadow: $shadow-lg !important;
+  font-size: $font-size-base !important;
+  color: $text-primary !important;
+  max-width: 400px !important;
+  border: 1px solid $border-light !important;
+
+  &.success {
+    border-left: 4px solid $success-500 !important;
+  }
+
+  &.error {
+    border-left: 4px solid $error-500 !important;
+  }
+
+  &.loading {
+    border-left: 4px solid $primary-500 !important;
+  }
+}

@@ -1,0 +1,103 @@
+@use '../../../styles/abstracts' as *;
+
+.container {
+  @include flex-center;
+  flex: 1;
+  height: 100%;
+  background: $bg-gradient;
+  padding: $spacing-4;
+  overflow-y: auto;
+}
+
+.content {
+  @include flex-column;
+  align-items: center;
+  text-align: center;
+  max-width: 600px;
+}
+
+.iconWrapper {
+  @include flex-center;
+  width: 100px;
+  height: 100px;
+  margin-bottom: $spacing-6;
+  background: $primary-gradient;
+  border-radius: $radius-3xl;
+  color: $text-inverse;
+  box-shadow: $shadow-primary-lg;
+}
+
+.title {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+  margin-bottom: $spacing-3;
+
+  @include respond-below('md') {
+    font-size: $font-size-3xl;
+  }
+}
+
+.description {
+  font-size: $font-size-lg;
+  color: $text-secondary;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-8;
+  max-width: 400px;
+}
+
+.startButton {
+  min-width: 240px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-4;
+  margin-top: $spacing-12;
+  width: 100%;
+
+  @include respond-below('md') {
+    grid-template-columns: 1fr;
+    gap: $spacing-3;
+  }
+}
+
+.feature {
+  @include flex-column;
+  align-items: center;
+  padding: $spacing-5;
+  background: $bg-primary;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-light;
+  transition: $transition-all;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.featureIcon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: $spacing-3;
+  background: $primary-50;
+  border-radius: $radius-lg;
+  color: $primary-600;
+}
+
+.featureTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-1;
+}
+
+.featureDescription {
+  font-size: $font-size-sm;
+  color: $text-muted;
+  line-height: $line-height-relaxed;
+}

@@ -1,0 +1,80 @@
+@use '../../../../styles/abstracts' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: $sidebar-width;
+  height: 100%;
+  background: linear-gradient(180deg, $sidebar-bg 0%, $sidebar-bg-dark 100%);
+  border-right: 1px solid $sidebar-border;
+  overflow: hidden;
+
+  @include respond-below('md') {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: $z-index-fixed;
+    transform: translateX(-100%);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.header {
+  padding: $spacing-4;
+  border-bottom: 1px solid $sidebar-border;
+}
+
+.conversationList {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-3;
+
+  @include custom-scrollbar(rgba(255, 255, 255, 0.1), transparent);
+}
+
+.dateGroup {
+  margin-bottom: $spacing-4;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.dateLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $sidebar-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: $spacing-2 $spacing-3;
+  margin-bottom: $spacing-1;
+}
+
+.emptyState {
+  @include flex-column;
+  @include flex-center;
+  padding: $spacing-8 $spacing-4;
+  text-align: center;
+}
+
+.emptyIcon {
+  color: $sidebar-text-muted;
+  margin-bottom: $spacing-3;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $sidebar-text;
+  margin-bottom: $spacing-1;
+}
+
+.emptyDescription {
+  font-size: $font-size-sm;
+  color: $sidebar-text-muted;
+}

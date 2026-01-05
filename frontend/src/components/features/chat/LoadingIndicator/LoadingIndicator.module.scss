@@ -1,0 +1,35 @@
+@use '../../../../styles/abstracts' as *;
+
+.wrapper {
+  display: flex;
+  justify-content: flex-start;
+  padding: $spacing-2 $spacing-4;
+}
+
+.bubble {
+  @include flex-center;
+  gap: $spacing-3;
+  background: $bg-primary;
+  padding: $spacing-3 $spacing-5;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-light;
+}
+
+.dots {
+  display: flex;
+  gap: $spacing-1;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: $primary-500;
+  border-radius: $radius-full;
+}
+
+.text {
+  font-size: $font-size-sm;
+  color: $text-muted;
+  font-weight: $font-weight-medium;
+}

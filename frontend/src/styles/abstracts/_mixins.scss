@@ -1,0 +1,334 @@
+// =============================================================================
+// Mixins
+// =============================================================================
+
+@use 'sass:color';
+@use 'variables' as *;
+@use 'breakpoints' as *;
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+
+/// Flexbox center (both axes)
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Flexbox center vertical
+@mixin flex-center-y {
+  display: flex;
+  align-items: center;
+}
+
+/// Flexbox center horizontal
+@mixin flex-center-x {
+  display: flex;
+  justify-content: center;
+}
+
+/// Flexbox space between with vertical center
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/// Flexbox column
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/// Absolute fill parent
+@mixin absolute-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/// Fixed fill viewport
+@mixin fixed-fill {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/// Aspect ratio container
+/// @param {Number} $width - Width ratio
+/// @param {Number} $height - Height ratio
+@mixin aspect-ratio($width, $height) {
+  aspect-ratio: $width / $height;
+}
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+
+/// Text ellipsis (single line)
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Multi-line ellipsis
+/// @param {Number} $lines - Number of lines before ellipsis
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/// Hide text visually but keep for screen readers
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Reset sr-only
+@mixin not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+// -----------------------------------------------------------------------------
+// Interactive
+// -----------------------------------------------------------------------------
+
+/// Focus visible outline
+@mixin focus-visible {
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-500;
+    outline-offset: 2px;
+  }
+}
+
+/// Focus ring (box-shadow based)
+@mixin focus-ring {
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: $focus-ring;
+  }
+}
+
+/// Button reset
+@mixin button-reset {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/// Input reset
+@mixin input-reset {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/// Interactive element (adds hover/active states for capable devices)
+@mixin interactive {
+  transition: $transition-all;
+  cursor: pointer;
+
+  @include hover-capable {
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Visual
+// -----------------------------------------------------------------------------
+
+/// Gradient background with fallback
+/// @param {Color} $fallback - Fallback solid color
+/// @param {Gradient} $gradient - Gradient value
+@mixin gradient-bg($fallback, $gradient) {
+  background-color: $fallback;
+  background-image: $gradient;
+}
+
+/// Glass morphism effect
+/// @param {Number} $blur - Blur amount
+/// @param {Number} $opacity - Background opacity
+@mixin glass($blur: 10px, $opacity: 0.8) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+/// Dark glass morphism effect
+@mixin glass-dark($blur: 10px, $opacity: 0.8) {
+  background: rgba(0, 0, 0, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+/// Custom scrollbar
+/// @param {Color} $thumb-color - Scrollbar thumb color
+/// @param {Color} $track-color - Scrollbar track color
+/// @param {Number} $width - Scrollbar width
+@mixin custom-scrollbar($thumb-color: rgba(0, 0, 0, 0.2), $track-color: transparent, $width: 8px) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb-color $track-color;
+
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+    border-radius: $radius-full;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: $radius-full;
+
+    &:hover {
+      background: color.adjust($thumb-color, $lightness: -10%);
+    }
+  }
+}
+
+/// Hide scrollbar but keep functionality
+@mixin hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Components
+// -----------------------------------------------------------------------------
+
+/// Card style
+@mixin card($padding: $spacing-4, $radius: $radius-xl, $shadow: $shadow-md) {
+  background: $bg-primary;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: $padding;
+}
+
+/// Skeleton loading animation base
+@mixin skeleton-base {
+  background: linear-gradient(
+    90deg,
+    $gray-200 25%,
+    $gray-100 50%,
+    $gray-200 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+/// Badge style
+@mixin badge($bg: $primary-100, $color: $primary-700, $size: $font-size-xs) {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-1 $spacing-2;
+  font-size: $size;
+  font-weight: $font-weight-medium;
+  color: $color;
+  background: $bg;
+  border-radius: $radius-full;
+}
+
+/// Overlay
+@mixin overlay($bg: rgba(0, 0, 0, 0.5)) {
+  @include fixed-fill;
+  background: $bg;
+  z-index: $z-index-modal-backdrop;
+}
+
+// -----------------------------------------------------------------------------
+// Utilities
+// -----------------------------------------------------------------------------
+
+/// Clearfix
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+/// Size shorthand
+/// @param {Number} $width
+/// @param {Number} $height - Defaults to $width if not provided
+@mixin size($width, $height: $width) {
+  width: $width;
+  height: $height;
+}
+
+/// Min size shorthand
+@mixin min-size($width, $height: $width) {
+  min-width: $width;
+  min-height: $height;
+}
+
+/// Square size
+@mixin square($size) {
+  @include size($size, $size);
+}
+
+/// Circle
+@mixin circle($size) {
+  @include square($size);
+  border-radius: 50%;
+}

@@ -1,0 +1,105 @@
+@use '../../../../styles/abstracts' as *;
+
+.form {
+  display: flex;
+  gap: $spacing-3;
+  padding: $spacing-4;
+  background: $bg-primary;
+  border-top: 1px solid $border-light;
+}
+
+.inputWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.textarea {
+  @include input-reset;
+  @include focus-ring;
+  width: 100%;
+  min-height: 44px;
+  max-height: 150px;
+  padding: $spacing-3 $spacing-4;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $text-primary;
+  background: $gray-50;
+  border: 1px solid $border-light;
+  border-radius: $radius-xl;
+  resize: none;
+  transition: $transition-all;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    background: $bg-primary;
+    border-color: $primary-500;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.hasError {
+    border-color: $error-500;
+    background: $error-50;
+
+    &:focus {
+      box-shadow: $focus-ring-error;
+    }
+  }
+}
+
+.inputFooter {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 20px;
+  padding: 0 $spacing-2;
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  font-size: $font-size-xs;
+  color: $error-600;
+  font-weight: $font-weight-medium;
+}
+
+.charCount {
+  font-size: $font-size-xs;
+  color: $text-muted;
+
+  &.warning {
+    color: $warning-600;
+  }
+}
+
+.sendButton {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: $primary-gradient;
+  color: $text-inverse;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-primary-sm;
+  transition: $transition-all;
+
+  &:hover:not(:disabled) {
+    box-shadow: $shadow-primary-md;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}

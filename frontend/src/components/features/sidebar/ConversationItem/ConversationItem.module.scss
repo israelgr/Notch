@@ -1,0 +1,60 @@
+@use '../../../../styles/abstracts' as *;
+
+.item {
+  @include button-reset;
+  @include focus-ring;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $spacing-3;
+  margin-bottom: $spacing-1;
+  border-radius: $radius-lg;
+  color: $sidebar-text;
+  text-align: left;
+  transition: $transition-all;
+
+  &:hover {
+    background: $sidebar-hover;
+
+    .deleteButton {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &.active {
+    background: $sidebar-active;
+    color: $text-inverse;
+  }
+}
+
+.title {
+  @include text-ellipsis;
+  flex: 1;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.deleteButton {
+  @include button-reset;
+  @include flex-center;
+  opacity: 0;
+  visibility: hidden;
+  padding: $spacing-1;
+  color: $sidebar-text-muted;
+  border-radius: $radius-md;
+  transition: $transition-all;
+
+  &:hover {
+    color: $error-400;
+    background: rgba($error-500, 0.2);
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    visibility: visible;
+    outline: 2px solid $primary-500;
+    outline-offset: 2px;
+  }
+}

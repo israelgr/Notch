@@ -1,0 +1,9 @@
+// =============================================================================
+// Abstracts Index - Forward all partials
+// =============================================================================
+
+// Import order matters: variables first, then breakpoints, then mixins, then animations
+@forward 'variables';
+@forward 'breakpoints';
+@forward 'mixins';
+@forward 'animations';

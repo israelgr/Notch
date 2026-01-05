@@ -1,0 +1,71 @@
+@use '../../../styles/abstracts' as *;
+
+.overlay {
+  @include fixed-fill;
+  @include flex-center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: $z-index-modal-backdrop;
+  padding: $spacing-4;
+}
+
+.dialog {
+  @include flex-column;
+  align-items: center;
+  text-align: center;
+  background: $bg-primary;
+  border-radius: $radius-2xl;
+  padding: $spacing-8 $spacing-6 $spacing-6;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: $shadow-2xl;
+  z-index: $z-index-modal;
+}
+
+.iconWrapper {
+  @include flex-center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  margin-bottom: $spacing-5;
+
+  &.danger {
+    background: $error-50;
+    color: $error-500;
+  }
+
+  &.warning {
+    background: $warning-50;
+    color: $warning-500;
+  }
+
+  &.info {
+    background: $info-50;
+    color: $info-500;
+  }
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin: 0 0 $spacing-2;
+}
+
+.message {
+  font-size: $font-size-base;
+  color: $text-muted;
+  line-height: $line-height-relaxed;
+  margin: 0 0 $spacing-6;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-3;
+  width: 100%;
+}
+
+.cancelButton,
+.confirmButton {
+  flex: 1;
+}

@@ -1,0 +1,43 @@
+@use '../../../styles/abstracts' as *;
+
+.emptyState {
+  @include flex-column;
+  @include flex-center;
+  padding: $spacing-8;
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.icon {
+  @include flex-center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: $spacing-6;
+  background: $gray-100;
+  border-radius: $radius-full;
+  color: $gray-400;
+
+  svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-2;
+}
+
+.description {
+  font-size: $font-size-base;
+  color: $text-muted;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-6;
+}
+
+.actionButton {
+  min-width: 150px;
+}
